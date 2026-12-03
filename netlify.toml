@@ -121,3 +121,15 @@
   status = 200
   force = true
 
+# /user-account
+[[redirects]]
+  from = "/user-account"
+  to = "https://earthscope-user-account.netlify.app/user-account"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/user-account/*"
+  to = "https://earthscope-user-account.netlify.app/user-account/:splat"
+  status = 200
+  force = true

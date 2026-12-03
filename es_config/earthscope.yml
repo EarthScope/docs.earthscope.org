@@ -8,7 +8,13 @@ project:
     code: Apache-2.0
 
 site:
-  template: book-theme
+  # Pinned to book-theme v1.4.1 (the release paired with mystmd 1.11).
+  # `template: book-theme` follows the theme's `main` branch, which moved to
+  # v2 (React Router 8) on 2026-11-10. v2's static build bakes a trailing
+  # slash into the router basename (e.g. "/sdk/"), so subsites proxied at a
+  # bare path like docs.earthscope.org/sdk never hydrate: dead top nav and
+  # TOC. See myst-theme-base-url-slash.md and "Theme pin" in README.md.
+  template: https://github.com/myst-templates/book-theme/archive/23f2df5493e23dfb1d9433c8aa64c87beb4232a3.zip
   options:
     folders: true
     favicon: https://www.earthscope.org/app/uploads/2022/12/cropped-favicon-32x32.png

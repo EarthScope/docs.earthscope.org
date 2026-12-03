@@ -102,6 +102,21 @@ Netlify builds this repo (and the other EarthScope docs repos) by running
 `scripts/fix-sitemap.mjs`. See `netlify.toml` for build settings and
 redirects.
 
+### Theme pin
+
+`es_config/earthscope.yml` sets `site.template` to a zip of a specific
+`myst-templates/book-theme` commit (v1.4.1) instead of `book-theme`. The plain
+`book-theme` id always downloads the theme's latest `main`, regardless of the
+pinned `mystmd` version. On 2026-11-10 `main` moved to v2 (React Router 8),
+whose static build writes the router basename with a trailing slash
+(`/sdk/`). Subsites proxied at a bare path (`docs.earthscope.org/sdk`) then
+never hydrate, so the top nav and TOC stop working. The upstream issue is
+written up in `myst-theme-base-url-slash.md`.
+
+To move to theme v2, upgrade `mystmd` in `scripts/build-docs.sh` at the same
+time, and make sure bare subsite paths work: either through an upstream fix
+for the basename, or by redirecting `/<subsite>` to `/<subsite>/`.
+
 ### Propagating shared config to the other docs sites
 
 The other repos pull `es_config/` over `raw.githubusercontent.com` and `curl`

@@ -3,16 +3,13 @@
 # `file:` entries resolve against the repo doing the build; where the file is
 # missing MyST logs an error-level warning and omits the entry.
 #
-# A file entry can't also carry a url, so pages that live in docs.earthscope.org
-# are listed twice: a hidden `file:` entry so this repo builds the page, and a
-# visible `url:` entry that every site shows as the sidebar link.
+# Link to pages that live elsewhere (subsites like /user-account, or pages only
+# in this repo) with `url:` entries, which work in every site.
 version: 1
 project:
   title: Technical Documentation
   toc:
     - file: index.md
-    - file: user_account.md
-      hidden: true
     - title: User Account
       url: https://docs.earthscope.org/user-account
     - title: User Limits

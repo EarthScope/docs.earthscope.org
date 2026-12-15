@@ -23,6 +23,11 @@ site:
     logo_url: https://www.earthscope.org
     internal_domains: docs.earthscope.org
     hide_search: true
+    # GTM container (holds the GA4 tag G-ECCHWXYKMX). The theme renders it
+    # into every page's <head> at build time; a raw <script> in markdown would
+    # be stripped, and Netlify snippet injection skips proxied subsites.
+    # Subsites pick this up only when they next rebuild.
+    analytics_google: GTM-K4BVMFZ2
   parts:
     # Points at repos's own `main` branch, not a local path, so this
     # resolves the same way for every project extending this file. See

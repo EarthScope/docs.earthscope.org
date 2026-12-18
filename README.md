@@ -7,7 +7,7 @@ tools (Services, Data, GeoLab), which live in their own repositories.
 
 ## Repo layout
 
-- `index.md`, `user_account.md`, `citation.md` — page content for this site.
+- `index.md`, `citation.md` — page content for this site.
 - `myst.yml` — project config (title, copyright, extended shared configs).
 - `es_config/earthscope.yml` — shared MyST config (theme, nav bar, logos)
   extended by this and other EarthScope docs repos.
@@ -60,8 +60,9 @@ requires network access and those sites to be reachable.
 
 ### Shared top-level ToC
 
-`es_config/topleveltoc.yml` holds a fixed `project.toc` (`index.md`,
-`user_account.md` (hidden), then links to User Account and Open Data on AWS).
+`es_config/topleveltoc.yml` holds a fixed `project.toc` (`index.md`, then
+links to User Account, User Limits and Open Data on AWS, which are their own
+subsites).
 This repo extends it by local path; another top-level repo opts in by extending
 it by URL, after `earthscope.yml`:
 
@@ -77,11 +78,10 @@ Rules for a repo that opts in:
 - It must not define `project.toc`: MyST uses an extended ToC only when the
   site has none, and does not merge them.
 - It must have an `index.md`; the first ToC entry has to be a file.
-- `file:` paths resolve against the repo doing the build, so
-  `user_account.md` is missing there. MyST logs an error-level warning for it
-  (the build still succeeds) and leaves the entry out. That file entry is
-  `hidden`; the sidebar link comes from the separate `url:` entry for User
-  Account, which works in every repo.
+- `file:` paths resolve against the repo doing the build. A `file:` entry
+  for a page that only exists in this repo is missing there; MyST logs an
+  error-level warning (the build still succeeds) and leaves the entry out.
+  Link to such pages with a `url:` entry, which works in every repo.
 - Only files listed in the ToC are built, so any other page in that repo is
   not part of its site.
 
